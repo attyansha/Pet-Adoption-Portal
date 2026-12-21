@@ -1,0 +1,107 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Home | Pet Adoption Portal{% endblock %}
+
+{% block content %}
+
+<section class="hero-section text-center mb-5">
+    <h1>Find Your New Best Friend</h1>
+
+    <p class="lead">
+        Give a loving animal a forever home.
+    </p>
+
+    <a href="#available-pets" class="btn btn-light btn-lg">
+        Explore Pets
+    </a>
+</section>
+
+<section id="available-pets">
+
+    <h2 class="mb-4">Available Pets</h2>
+
+    <div class="row g-4">
+
+        {% for pet in pets %}
+
+        <div class="col-sm-6 col-lg-4">
+
+            <div class="card h-100 pet-card">
+
+                {% if pet.image %}
+                    <img src="{{ pet.image.url }}"
+                         class="card-img-top pet-image"
+                         alt="{{ pet.name }}">
+                {% else %}
+                    <div class="pet-image-placeholder">
+                        No image available
+                    </div>
+                {% endif %}
+
+                <div class="card-body">
+
+                    <h4 class="card-title">
+                        {{ pet.name }}
+                    </h4>
+
+                    <span class="badge bg-success mb-2">
+                        Available for Adoption
+                    </span>
+
+                    <p class="mb-1">
+                        <strong>Species:</strong>
+                        {{ pet.species }}
+                    </p>
+
+                    <p class="mb-1">
+                        <strong>Breed:</strong>
+                        {{ pet.breed|default:"Unknown" }}
+                    </p>
+
+                    <p class="mb-2">
+                        <strong>Age:</strong>
+                        {{ pet.age }} year(s)
+                    </p>
+
+                    <p class="card-text">
+                        {{ pet.description|truncatewords:20 }}
+                    </p>
+
+                    <a href="{% url 'pet_detail' pet.id %}"
+                       class="btn btn-primary w-100">
+                        View Details
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="col-12 text-center py-5">
+
+            <h4>No pets available yet</h4>
+
+            <p class="text-muted">
+                Please check back soon for new listings.
+            </p>
+
+            {% if user.is_authenticated and user.is_shelter %}
+                <a href="{% url 'add_pet' %}"
+                   class="btn btn-primary">
+                    Add Your First Pet
+                </a>
+            {% endif %}
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

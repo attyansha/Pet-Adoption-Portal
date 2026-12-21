@@ -1,24 +1,63 @@
+
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
 from .models import CustomUser
 
+
 @admin.register(CustomUser)
 class CustomUserAdmin(UserAdmin):
-    list_display = ('email', 'username', 'first_name', 'last_name', 'is_active', 'is_staff')
-    search_fields = ('email', 'username')
-    list_filter = ('is_active', 'is_staff', 'is_superuser')
-    ordering = ('email',)
 
-    fieldsets = (
-        (None, {'fields': ('email', 'username', 'password')}),
-        ('Personal Info', {'fields': ('first_name', 'last_name')}),
-        ('Permissions', {'fields': ('is_active', 'is_staff', 'is_superuser', 'groups', 'user_permissions')}),
-        ('Important dates', {'fields': ('last_login', 'date_joined')}),
+    list_display = (
+        'username',
+        'email',
+        'first_name',
+        'last_name',
+        'is_shelter',
+        'is_adopter',
+        'is_active',
+        'is_staff',
     )
 
-    add_fieldsets = (
-        (None, {
-            'classes': ('wide',),
-            'fields': ('email', 'username', 'password1', 'password2', 'is_active', 'is_staff', 'is_superuser')}
+    search_fields = (
+        'username',
+        'email',
+        'first_name',
+        'last_name',
+    )
+
+    list_filter = (
+        'is_shelter',
+        'is_adopter',
+        'is_active',
+        'is_staff',
+        'is_superuser',
+    )
+
+    ordering = ('username',)
+
+    fieldsets = UserAdmin.fieldsets + (
+        (
+            'User Roles',
+            {
+                'fields': (
+                    'is_shelter',
+                    'is_adopter',
+                )
+            }
         ),
     )
+
+    add_fieldsets = UserAdmin.add_fieldsets + (
+        (
+            'User Roles',
+            {
+                'fields': (
+                    'email',
+                    'is_shelter',
+                    'is_adopter',
+                )
+            }
+        ),
+    )
+
+    list_per_page = 20

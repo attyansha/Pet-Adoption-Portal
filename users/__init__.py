@@ -1,4 +1,9 @@
-default_app_config = 'users.apps.UsersConfig'  # Ensure app config is loaded
+from django.apps import AppConfig
 
-# Import signals when the app is ready
-from . import signals
+
+class UsersConfig(AppConfig):
+    default_auto_field = 'django.db.models.BigAutoField'
+    name = 'users'
+
+    def ready(self):
+        from . import signals
