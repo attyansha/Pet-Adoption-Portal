@@ -1,73 +1,170 @@
 
 {% extends 'base.html' %}
 
-{% block title %}Add Pet | Pet Adoption Portal{% endblock %}
-
 {% block content %}
 
-<div class="row justify-content-center">
+<div class="container py-5">
 
-    <div class="col-md-9 col-lg-7">
+    <div class="mb-4">
+        <h1 class="fw-bold">Add a Pet</h1>
+        <p class="text-muted">
+            Provide detailed information to help your pet
+            find a suitable and loving home.
+        </p>
+    </div>
 
-        <div class="card p-4">
+    <form method="POST" enctype="multipart/form-data">
 
-            <h2 class="mb-2">
-                Add a New Pet
-            </h2>
+        {% csrf_token %}
 
-            <p class="text-muted mb-4">
-                Help a pet find its forever home.
-            </p>
-
-            <form method="POST"
-                  enctype="multipart/form-data">
-
-                {% csrf_token %}
-
+        {% if form.non_field_errors %}
+            <div class="alert alert-danger">
                 {{ form.non_field_errors }}
+            </div>
+        {% endif %}
 
-                {% for field in form %}
+        <!-- Basic Information -->
 
-                    <div class="mb-3">
+        <div class="card mb-4">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">1. Basic Information</h5>
+            </div>
 
-                        <label for="{{ field.id_for_label }}"
-                               class="form-label">
-                            {{ field.label }}
-                        </label>
+            <div class="card-body">
+                <div class="row g-3">
 
-                        {{ field }}
+                    {% for field in form %}
+                        {% if field.name == 'name' or field.name == 'species' or field.name == 'breed' or field.name == 'age' or field.name == 'gender' or field.name == 'size' or field.name == 'color' or field.name == 'image' %}
 
-                        {% if field.help_text %}
-                            <div class="form-text">
-                                {{ field.help_text }}
+                            <div class="col-md-6">
+                                {% include 'pets/form_field.html' %}
                             </div>
+
                         {% endif %}
+                    {% endfor %}
 
-                        {% for error in field.errors %}
-                            <div class="text-danger small">
-                                {{ error }}
-                            </div>
-                        {% endfor %}
-
+                    <div class="col-12">
+                        {% include 'pets/form_field.html' with field=form.description %}
                     </div>
 
-                {% endfor %}
+                </div>
+            </div>
+        </div>
 
-                <button type="submit"
-                        class="btn btn-success">
-                    Publish Pet Listing
-                </button>
+        <!-- Location Information -->
 
-                <a href="{% url 'pet_list' %}"
-                   class="btn btn-outline-secondary">
-                    Cancel
-                </a>
+        <div class="card mb-4">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">2. Location Information</h5>
+            </div>
 
-            </form>
+            <div class="card-body">
+                {% include 'pets/form_field.html' with field=form.location %}
+            </div>
+        </div>
+
+        <!-- Medical Information -->
+
+        <div class="card mb-4">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">3. Medical Information</h5>
+            </div>
+
+            <div class="card-body">
+                <div class="row g-3">
+
+                    <div class="col-md-4">
+                        {% include 'pets/form_field.html' with field=form.vaccinated %}
+                    </div>
+
+                    <div class="col-md-4">
+                        {% include 'pets/form_field.html' with field=form.neutered %}
+                    </div>
+
+                    <div class="col-md-4">
+                        {% include 'pets/form_field.html' with field=form.health_status %}
+                    </div>
+
+                    <div class="col-12">
+                        {% include 'pets/form_field.html' with field=form.special_needs %}
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Behaviour Information -->
+
+        <div class="card mb-4">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">
+                    4. Behaviour and Temperament
+                </h5>
+            </div>
+
+            <div class="card-body">
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        {% include 'pets/form_field.html' with field=form.energy_level %}
+                    </div>
+
+                    <div class="col-md-6">
+                        {% include 'pets/form_field.html' with field=form.house_trained %}
+                    </div>
+
+                    <div class="col-12">
+                        {% include 'pets/form_field.html' with field=form.temperament %}
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Compatibility Information -->
+
+        <div class="card mb-4">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">
+                    5. Compatibility Information
+                </h5>
+            </div>
+
+            <div class="card-body">
+                <div class="row g-3">
+
+                    <div class="col-md-4">
+                        {% include 'pets/form_field.html' with field=form.good_with_children %}
+                    </div>
+
+                    <div class="col-md-4">
+                        {% include 'pets/form_field.html' with field=form.good_with_dogs %}
+                    </div>
+
+                    <div class="col-md-4">
+                        {% include 'pets/form_field.html' with field=form.good_with_cats %}
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Buttons -->
+
+        <div class="d-flex justify-content-end gap-3">
+
+            <a href="{% url 'pet_list' %}"
+               class="btn btn-outline-secondary">
+                Cancel
+            </a>
+
+            <button type="submit" class="btn btn-success">
+                Add Pet
+            </button>
 
         </div>
 
-    </div>
+    </form>
 
 </div>
 

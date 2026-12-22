@@ -1,98 +1,428 @@
 
 {% extends 'base.html' %}
 
-{% block title %}{{ pet.name }} | Pet Adoption Portal{% endblock %}
-
 {% block content %}
 
-<a href="{% url 'pet_list' %}"
-   class="btn btn-outline-secondary mb-4">
-    Back to All Pets
-</a>
+<div class="container py-5">
 
-<div class="card p-4">
+    <!-- Breadcrumb Navigation -->
 
-    <div class="row g-4">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
 
-        <div class="col-md-6">
+            <li class="breadcrumb-item">
+                <a href="{% url 'pet_list' %}">Home</a>
+            </li>
 
-            {% if pet.image %}
-                <img src="{{ pet.image.url }}"
-                     class="img-fluid rounded pet-detail-image"
-                     alt="{{ pet.name }}">
-            {% else %}
-                <div class="pet-image-placeholder">
-                    No image available
-                </div>
-            {% endif %}
+            <li class="breadcrumb-item">
+                <a href="{% url 'pet_list' %}#available-pets">
+                    Available Pets
+                </a>
+            </li>
+
+            <li class="breadcrumb-item active"
+                aria-current="page">
+                {{ pet.name }}
+            </li>
+
+        </ol>
+    </nav>
+
+
+    <!-- Main Pet Profile -->
+
+    <div class="row g-4 mb-5">
+
+        <!-- Pet Image -->
+
+        <div class="col-lg-6">
+
+            <div class="pet-detail-image-wrapper">
+
+                {% if pet.image %}
+
+                    <img src="{{ pet.image.url }}"
+                         alt="{{ pet.name }}"
+                         class="pet-detail-image">
+
+                {% else %}
+
+                    <div class="pet-detail-placeholder">
+                        No image available
+                    </div>
+
+                {% endif %}
+
+            </div>
 
         </div>
 
-        <div class="col-md-6">
 
-            <h1>{{ pet.name }}</h1>
+        <!-- Basic Information -->
+
+        <div class="col-lg-6">
 
             {% if pet.available %}
-                <span class="badge bg-success">
+
+                <span class="badge bg-success mb-3">
                     Available for Adoption
                 </span>
+
             {% else %}
-                <span class="badge bg-secondary">
+
+                <span class="badge bg-secondary mb-3">
                     Currently Unavailable
                 </span>
+
             {% endif %}
+
+            <h1 class="display-5 fw-bold mb-2">
+                {{ pet.name }}
+            </h1>
+
+            <p class="lead text-muted">
+
+                {{ pet.species }}
+
+                {% if pet.breed %}
+                    &middot; {{ pet.breed }}
+                {% endif %}
+
+            </p>
+
+            <p class="text-muted">
+                Location:
+                {{ pet.location|default:"Not specified" }}
+            </p>
 
             <hr>
 
-            <p>
-                <strong>Species:</strong>
-                {{ pet.species }}
+            <div class="pet-detail-info-grid">
+
+                <div class="pet-detail-info-item">
+                    <small>Age</small>
+                    <strong>
+                        {{ pet.age }}
+                        year{{ pet.age|pluralize }}
+                    </strong>
+                </div>
+
+                <div class="pet-detail-info-item">
+                    <small>Gender</small>
+                    <strong>{{ pet.gender }}</strong>
+                </div>
+
+                <div class="pet-detail-info-item">
+                    <small>Size</small>
+                    <strong>{{ pet.size }}</strong>
+                </div>
+
+                <div class="pet-detail-info-item">
+                    <small>Colour</small>
+                    <strong>
+                        {{ pet.color|default:"Not specified" }}
+                    </strong>
+                </div>
+
+                <div class="pet-detail-info-item">
+                    <small>Energy Level</small>
+                    <strong>{{ pet.energy_level }}</strong>
+                </div>
+
+                <div class="pet-detail-info-item">
+                    <small>Health Status</small>
+                    <strong>{{ pet.health_status }}</strong>
+                </div>
+
+            </div>
+
+
+            <!-- Adoption Button -->
+
+            <div class="mt-4">
+
+                {% if pet.available %}
+
+                    {% if user.is_authenticated %}
+
+                        {% if user.is_adopter %}
+
+                            <button class="btn btn-success
+                                           btn-lg w-100"
+                                    disabled>
+                                Apply for Adoption
+                            </button>
+
+                            <p class="text-muted small
+                                      text-center mt-2">
+                                Adoption applications coming soon.
+                            </p>
+
+                        {% else %}
+
+                            <p class="alert alert-info">
+                                Adoption applications are intended
+                                for adopter accounts.
+                            </p>
+
+                        {% endif %}
+
+                    {% else %}
+
+                        <a href="{% url 'login' %}?next={{ request.path|urlencode }}"
+                           class="btn btn-success btn-lg w-100">
+                            Login to Adopt
+                        </a>
+
+                    {% endif %}
+
+                {% else %}
+
+                    <button class="btn btn-secondary
+                                   btn-lg w-100"
+                            disabled>
+                        Currently Unavailable
+                    </button>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- About the Pet -->
+
+    <div class="card pet-detail-section mb-4">
+
+        <div class="card-body">
+
+            <h3 class="fw-bold mb-3">
+                About {{ pet.name }}
+            </h3>
+
+            <div class="pet-description">
+                {{ pet.description|linebreaks }}
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Medical Information -->
+
+    <div class="card pet-detail-section mb-4">
+
+        <div class="card-body">
+
+            <h3 class="fw-bold mb-4">
+                Medical Information
+            </h3>
+
+            <div class="row g-3">
+
+                <div class="col-md-4">
+
+                    <div class="pet-detail-info-item">
+                        <small>Vaccinated</small>
+
+                        {% include 'pets/boolean_status.html' with value=pet.vaccinated %}
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <div class="pet-detail-info-item">
+                        <small>Spayed / Neutered</small>
+
+                        {% include 'pets/boolean_status.html' with value=pet.neutered %}
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <div class="pet-detail-info-item">
+                        <small>Health Status</small>
+                        <strong>{{ pet.health_status }}</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="mt-4">
+
+                <h6 class="fw-bold">Special Needs</h6>
+
+                <div class="text-muted">
+                    {{ pet.special_needs|default:"Not specified by the shelter."|linebreaks }}
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Behaviour and Temperament -->
+
+    <div class="card pet-detail-section mb-4">
+
+        <div class="card-body">
+
+            <h3 class="fw-bold mb-4">
+                Behaviour and Temperament
+            </h3>
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+
+                    <div class="pet-detail-info-item">
+                        <small>Energy Level</small>
+                        <strong>{{ pet.energy_level }}</strong>
+                    </div>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <div class="pet-detail-info-item">
+                        <small>House Trained</small>
+
+                        {% include 'pets/boolean_status.html' with value=pet.house_trained %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="mt-4">
+
+                <h6 class="fw-bold">Temperament</h6>
+
+                <div class="text-muted">
+                    {{ pet.temperament|default:"Not specified by the shelter."|linebreaks }}
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Compatibility Information -->
+
+    <div class="card pet-detail-section mb-4">
+
+        <div class="card-body">
+
+            <h3 class="fw-bold mb-4">
+                Compatibility Information
+            </h3>
+
+            <div class="row g-3">
+
+                <div class="col-md-4">
+
+                    <div class="compatibility-card">
+
+                        <h6>Good with Children</h6>
+
+                        {% include 'pets/boolean_status.html' with value=pet.good_with_children %}
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <div class="compatibility-card">
+
+                        <h6>Good with Dogs</h6>
+
+                        {% include 'pets/boolean_status.html' with value=pet.good_with_dogs %}
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <div class="compatibility-card">
+
+                        <h6>Good with Cats</h6>
+
+                        {% include 'pets/boolean_status.html' with value=pet.good_with_cats %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <p class="text-muted small mt-3 mb-0">
+                Compatibility information is provided by the
+                listing shelter and should be confirmed before
+                adoption.
             </p>
 
-            <p>
-                <strong>Breed:</strong>
-                {{ pet.breed|default:"Unknown" }}
-            </p>
+        </div>
 
-            <p>
-                <strong>Age:</strong>
-                {{ pet.age }} year(s)
-            </p>
+    </div>
+
+
+    <!-- Shelter Information -->
+
+    <div class="card pet-detail-section mb-4">
+
+        <div class="card-body">
+
+            <h3 class="fw-bold mb-3">
+                Shelter Information
+            </h3>
 
             <p>
                 <strong>Listed by:</strong>
                 {{ pet.shelter.username }}
             </p>
 
-            <hr>
+            <p>
+                <strong>Location:</strong>
+                {{ pet.location|default:"Not specified" }}
+            </p>
 
-            <h4>About {{ pet.name }}</h4>
+            <p class="text-muted small mb-1">
+                Listed on: {{ pet.created_at|date:"d M Y" }}
+            </p>
 
-            <p>{{ pet.description|linebreaksbr }}</p>
-
-            {% if pet.available %}
-
-                {% if user.is_authenticated %}
-
-                    <button class="btn btn-primary w-100"
-                            disabled>
-                        Adoption Applications — Coming Soon
-                    </button>
-
-                {% else %}
-
-                    <a href="{% url 'login' %}?next={% url 'pet_detail' pet.id %}"
-                       class="btn btn-primary w-100">
-                        Login to Adopt
-                    </a>
-
-                {% endif %}
-
-            {% endif %}
+            <p class="text-muted small mb-0">
+                Last updated: {{ pet.updated_at|date:"d M Y" }}
+            </p>
 
         </div>
 
     </div>
+
+
+    <!-- Back Button -->
+
+    <a href="{% url 'pet_list' %}"
+       class="btn btn-outline-success">
+
+        &larr; Back to Available Pets
+
+    </a>
 
 </div>
 

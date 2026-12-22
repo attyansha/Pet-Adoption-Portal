@@ -148,3 +148,248 @@ textarea:focus {
     background-color: #146c43;
     border-color: #146c43;
 }
+
+
+/* =========================================
+   Enhanced Pet Listing Cards
+   ========================================= */
+
+html {
+    scroll-behavior: smooth;
+}
+
+.pet-card {
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    overflow: hidden;
+    background-color: #ffffff;
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.pet-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.10);
+}
+
+.pet-image-wrapper {
+    position: relative;
+    overflow: hidden;
+}
+
+.pet-card .pet-image {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.pet-card:hover .pet-image {
+    transform: scale(1.04);
+}
+
+.availability-badge {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.pet-image-placeholder {
+    height: 240px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f1f3f5;
+    color: #6c757d;
+}
+
+.pet-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    background-color: #f8f9fa;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.pet-info-grid small {
+    font-size: 12px;
+}
+
+.pet-info-grid p {
+    font-size: 14px;
+}
+
+.pet-card .card-body {
+    padding: 20px;
+}
+
+.pet-card .badge {
+    font-weight: 500;
+}
+
+.pet-card .btn {
+    padding: 10px;
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+#available-pets {
+    scroll-margin-top: 80px;
+}
+
+@media (max-width: 576px) {
+
+    .pet-card .pet-image,
+    .pet-image-placeholder {
+        height: 220px;
+    }
+
+    .hero-section h1 {
+        font-size: 2rem;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .pet-card,
+    .pet-card .pet-image {
+        transition: none;
+    }
+
+    .pet-card:hover,
+    .pet-card:hover .pet-image {
+        transform: none;
+    }
+
+}
+
+
+/* =========================================
+   Enhanced Pet Details Page
+   ========================================= */
+
+.pet-detail-image-wrapper {
+    border-radius: 18px;
+    overflow: hidden;
+    background-color: #f1f3f5;
+}
+
+.pet-detail-image {
+    width: 100%;
+    height: 460px;
+    object-fit: cover;
+    display: block;
+}
+
+.pet-detail-placeholder {
+    height: 460px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #6c757d;
+}
+
+.pet-detail-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.pet-detail-info-item {
+    background-color: #f8f9fa;
+    padding: 18px;
+    border-radius: 10px;
+    height: 100%;
+}
+
+.pet-detail-info-item small {
+    display: block;
+    color: #6c757d;
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.pet-detail-info-item strong {
+    display: block;
+    font-size: 16px;
+    overflow-wrap: anywhere;
+}
+
+.pet-detail-section {
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+}
+
+.pet-detail-section .card-body {
+    padding: 28px;
+}
+
+.pet-detail-section h3 {
+    font-size: 23px;
+    color: #212529;
+}
+
+.pet-description {
+    color: #495057;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.compatibility-card {
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 12px;
+    padding: 22px;
+    text-align: center;
+    height: 100%;
+}
+
+.compatibility-card h6 {
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.compatibility-card .badge,
+.pet-detail-info-item .badge {
+    padding: 8px 14px;
+    font-size: 13px;
+}
+
+.breadcrumb a {
+    color: #198754;
+    text-decoration: none;
+}
+
+.breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+
+    .pet-detail-image,
+    .pet-detail-placeholder {
+        height: 320px;
+    }
+
+    .pet-detail-section .card-body {
+        padding: 20px;
+    }
+
+    .pet-detail-section h3 {
+        font-size: 20px;
+    }
+
+    .pet-detail-info-item {
+        padding: 14px;
+    }
+
+}

@@ -1,0 +1,23 @@
+
+{% if value == True %}
+
+    <span class="badge bg-success-subtle
+                 text-success-emphasis">
+        Yes
+    </span>
+
+{% elif value == False %}
+
+    <span class="badge bg-danger-subtle
+                 text-danger-emphasis">
+        No
+    </span>
+
+{% else %}
+
+    <span class="badge bg-secondary-subtle
+                 text-secondary-emphasis">
+        Unknown
+    </span>
+
+{% endif %}

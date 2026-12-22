@@ -10,7 +10,7 @@ from .forms import PetForm
 def pet_list(request):
     pets = Pet.objects.filter(
         available=True
-    ).order_by('-id')
+    ).order_by('-created_at', '-id')
 
     return render(
         request,
@@ -20,7 +20,9 @@ def pet_list(request):
 
 
 def pet_detail(request, pet_id):
-    pet = get_object_or_404(Pet, id=pet_id)
+    pet = get_object_or_404(
+        Pet.objects.select_related('shelter'), 
+        id=pet_id)
 
     return render(
         request,
