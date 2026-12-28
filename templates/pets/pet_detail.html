@@ -392,10 +392,7 @@
                 Shelter Information
             </h3>
 
-            <p>
-                <strong>Listed by:</strong>
-                {{ pet.shelter.username }}
-            </p>
+            {% include 'pets/shelter_badge.html' with shelter=pet.shelter only %}
 
             <p>
                 <strong>Location:</strong>

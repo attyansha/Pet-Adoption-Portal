@@ -214,8 +214,8 @@
                             {{ pet.description|truncatewords:20 }}
                         </p>
 
-
                         <!-- View Details -->
+                        {% include 'pets/shelter_badge.html' with shelter=pet.shelter only %}
 
                         <a href="{% url 'pet_detail' pet.id %}"
                            class="btn btn-success w-100 mt-auto">
@@ -240,7 +240,7 @@
                         Please check back later for new listings.
                     </p>
 
-                    {% if user.is_authenticated and user.is_shelter %}
+                    {% if user.is_authenticated and user.can_manage_pets %}
 
                         <a href="{% url 'add_pet' %}"
                            class="btn btn-success">

@@ -1,0 +1,631 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- Dashboard Hero -->
+
+<section class="shelter-status-hero text-white text-center">
+
+    <div class="container">
+
+        <h1 class="display-5 fw-bold mb-3">
+            Shelter Application Dashboard
+        </h1>
+
+        <p class="lead mb-0">
+            Manage and track your shelter verification.
+        </p>
+
+    </div>
+
+</section>
+
+
+<div class="container shelter-status-container py-5">
+
+    <!-- Shelter Profile Header -->
+
+    <div class="card shelter-status-card mb-4">
+
+        <div class="card-body p-4">
+
+            <div class="d-flex flex-wrap align-items-center gap-4">
+
+                {% if profile.logo %}
+
+                    <img src="{{ profile.logo.url }}"
+                         alt="{{ profile.shelter_name }} logo"
+                         class="shelter-dashboard-logo">
+
+                {% else %}
+
+                    <div class="shelter-dashboard-placeholder">
+
+                        {{ profile.shelter_name|first|upper }}
+
+                    </div>
+
+                {% endif %}
+
+                <div class="flex-grow-1">
+
+                    <h2 class="fw-bold mb-2">
+                        {{ profile.shelter_name }}
+                    </h2>
+
+                    <p class="text-muted mb-2">
+
+                        {{ profile.city }},
+                        {{ profile.state }}
+
+                    </p>
+
+                    {% if profile.verification_status == 'approved' %}
+
+                        <span class="badge bg-success">
+                            Approved
+                        </span>
+
+                    {% elif profile.verification_status == 'rejected' %}
+
+                        <span class="badge bg-danger">
+                            Rejected
+                        </span>
+
+                    {% else %}
+
+                        <span class="badge bg-warning text-dark">
+                            Pending Verification
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Application Progress -->
+
+    <div class="card shelter-status-card mb-4">
+
+        <div class="card-body p-4">
+
+            <h4 class="fw-bold mb-4">
+                Application Progress
+            </h4>
+
+            <div class="verification-progress">
+
+                <!-- Step 1 -->
+
+                <div class="verification-step completed">
+
+                    <div class="verification-step-circle">
+                        &#10003;
+                    </div>
+
+                    <h6>Submitted</h6>
+
+                    <small>
+                        Application received
+                    </small>
+
+                </div>
+
+
+                <div class="verification-line completed-line">
+                </div>
+
+
+                <!-- Step 2 -->
+
+                <div class="verification-step
+                    {% if profile.verification_status == 'pending' %}
+                        current
+                    {% else %}
+                        completed
+                    {% endif %}">
+
+                    <div class="verification-step-circle">
+
+                        {% if profile.verification_status == 'pending' %}
+                            2
+                        {% else %}
+                            &#10003;
+                        {% endif %}
+
+                    </div>
+
+                    <h6>Review</h6>
+
+                    <small>
+
+                        {% if profile.verification_status == 'pending' %}
+
+                            Awaiting review
+
+                        {% else %}
+
+                            Review completed
+
+                        {% endif %}
+
+                    </small>
+
+                </div>
+
+
+                <div class="verification-line
+                    {% if profile.verification_status == 'approved' %}
+                        completed-line
+                    {% elif profile.verification_status == 'rejected' %}
+                        rejected-line
+                    {% endif %}">
+                </div>
+
+
+                <!-- Step 3 -->
+
+                <div class="verification-step
+                    {% if profile.verification_status == 'approved' %}
+                        completed
+                    {% elif profile.verification_status == 'rejected' %}
+                        rejected
+                    {% endif %}">
+
+                    <div class="verification-step-circle">
+
+                        {% if profile.verification_status == 'approved' %}
+
+                            &#10003;
+
+                        {% elif profile.verification_status == 'rejected' %}
+
+                            &#10005;
+
+                        {% else %}
+
+                            3
+
+                        {% endif %}
+
+                    </div>
+
+                    <h6>
+
+                        {% if profile.verification_status == 'rejected' %}
+
+                            Rejected
+
+                        {% else %}
+
+                            Approval
+
+                        {% endif %}
+
+                    </h6>
+
+                    <small>
+
+                        {% if profile.verification_status == 'approved' %}
+
+                            Shelter verified
+
+                        {% elif profile.verification_status == 'rejected' %}
+
+                            Application declined
+
+                        {% else %}
+
+                            Awaiting decision
+
+                        {% endif %}
+
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Dynamic Status Message -->
+
+    {% if profile.verification_status == 'pending' %}
+
+        <div class="alert alert-warning p-4 mb-4">
+
+            <h4 class="fw-bold">
+                Your Application Is Awaiting Review
+            </h4>
+
+            <p class="mb-0">
+
+                An administrator will review your shelter
+                information. Pet publishing permissions will
+                become available after approval.
+
+            </p>
+
+        </div>
+
+    {% elif profile.verification_status == 'approved' %}
+
+        <div class="alert alert-success p-4 mb-4">
+
+            <h4 class="fw-bold">
+                Your Shelter Has Been Approved!
+            </h4>
+
+            <p class="mb-0">
+
+                Your organization has successfully completed
+                the verification process. You can now help
+                rescued animals find loving homes.
+
+            </p>
+
+        </div>
+
+    {% elif profile.verification_status == 'rejected' %}
+
+        <div class="alert alert-danger p-4 mb-4">
+
+            <h4 class="fw-bold">
+                Your Application Has Been Rejected
+            </h4>
+
+            <p>
+
+                Your shelter application could not be approved.
+
+            </p>
+
+            <hr>
+
+            <h6 class="fw-bold">
+                Reason for Rejection
+            </h6>
+
+            <div class="mb-0">
+
+                {{ profile.rejection_reason|default:"No reason provided."|linebreaksbr }}
+
+            </div>
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- Application Information -->
+
+    <div class="card shelter-status-card mb-4">
+
+        <div class="card-header">
+
+            <h4>Application Information</h4>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="row g-4">
+
+                <div class="col-md-6">
+
+                    <div class="shelter-info-label">
+                        Submitted On
+                    </div>
+
+                    <div class="shelter-info-value">
+
+                        {{ profile.created_at|date:"d M Y" }}
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <div class="shelter-info-label">
+                        Verification Date
+                    </div>
+
+                    <div class="shelter-info-value">
+
+                        {% if profile.verified_at %}
+
+                            {{ profile.verified_at|date:"d M Y" }}
+
+                        {% else %}
+
+                            Not verified
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <div class="shelter-info-label">
+                        Last Updated
+                    </div>
+
+                    <div class="shelter-info-value">
+
+                        {{ profile.updated_at|date:"d M Y" }}
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <div class="shelter-info-label">
+                        Current Status
+                    </div>
+
+                    <div class="shelter-info-value">
+
+                        {{ profile.get_verification_status_display }}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Organization Information -->
+
+    <div class="card shelter-status-card mb-4">
+
+        <div class="card-header">
+
+            <h4>Organization Information</h4>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="row g-4">
+
+                <div class="col-md-6">
+
+                    <div class="shelter-info-label">
+                        Shelter Name
+                    </div>
+
+                    <div class="shelter-info-value">
+
+                        {{ profile.shelter_name }}
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <div class="shelter-info-label">
+                        Registration Number
+                    </div>
+
+                    <div class="shelter-info-value">
+
+                        {{ profile.registration_number|default:"Not provided" }}
+
+                    </div>
+
+                </div>
+
+                <div class="col-12">
+
+                    <div class="shelter-info-label">
+                        About the Shelter
+                    </div>
+
+                    <div class="shelter-info-value">
+
+                        {{ profile.description|linebreaksbr }}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Contact Information -->
+
+    <div class="card shelter-status-card mb-4">
+
+        <div class="card-header">
+
+            <h4>Contact Information</h4>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="row g-4">
+
+                <div class="col-md-6">
+
+                    <div class="shelter-info-label">
+                        Organization Email
+                    </div>
+
+                    <div class="shelter-info-value">
+
+                        {{ profile.email }}
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <div class="shelter-info-label">
+                        Contact Number
+                    </div>
+
+                    <div class="shelter-info-value">
+
+                        {{ profile.phone }}
+
+                    </div>
+
+                </div>
+
+                <div class="col-12">
+
+                    <div class="shelter-info-label">
+                        Official Website
+                    </div>
+
+                    <div class="shelter-info-value">
+
+                        {{ profile.website|default:"Not provided" }}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Location Information -->
+
+    <div class="card shelter-status-card mb-4">
+
+        <div class="card-header">
+
+            <h4>Location Information</h4>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="row g-4">
+
+                <div class="col-12">
+
+                    <div class="shelter-info-label">
+                        Shelter Address
+                    </div>
+
+                    <div class="shelter-info-value">
+
+                        {{ profile.address|linebreaksbr }}
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <div class="shelter-info-label">
+                        City
+                    </div>
+
+                    <div class="shelter-info-value">
+
+                        {{ profile.city }}
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <div class="shelter-info-label">
+                        State
+                    </div>
+
+                    <div class="shelter-info-value">
+
+                        {{ profile.state }}
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <div class="shelter-info-label">
+                        Postal Code
+                    </div>
+
+                    <div class="shelter-info-value">
+
+                        {{ profile.postal_code }}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Action Buttons -->
+
+    <div class="d-flex flex-wrap gap-3">
+
+        {% if user.is_verified_shelter %}
+
+            <a href="{% url 'add_pet' %}"
+               class="btn btn-success btn-lg">
+
+                + Add New Pet
+
+            </a>
+
+            <a href="{% url 'public_shelter_profile' profile.id %}"
+               class="btn btn-outline-success btn-lg">
+
+               View Public Profile
+
+            </a>
+
+        {% endif %}
+
+        <a href="{% url 'pet_list' %}"
+           class="btn btn-outline-secondary btn-lg">
+
+            Back to Homepage
+
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

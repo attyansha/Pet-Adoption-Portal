@@ -59,9 +59,15 @@
                         </a>
                     </li>
 
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'shelter_register' %}">
+                            Register Shelter
+                        </a>
+                    </li>
+
                     {% if user.is_authenticated %}
 
-                        {% if user.is_shelter %}
+                        {% if user.can_manage_pets %}
                             <li class="nav-item">
                                 <a class="nav-link" href="{% url 'add_pet' %}">
                                     Add Pet
@@ -73,6 +79,14 @@
                             <li class="nav-item">
                                 <a class="nav-link" href="{% url 'admin:index' %}">
                                     Admin Panel
+                                </a>
+                            </li>
+                        {% endif %}
+
+                        {% if user.shelter_profile %}
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'shelter_status' %}">
+                                    Shelter Status
                                 </a>
                             </li>
                         {% endif %}

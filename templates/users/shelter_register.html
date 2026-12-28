@@ -1,0 +1,379 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- Registration Hero -->
+
+<section class="shelter-registration-hero text-center text-white">
+
+    <div class="container">
+
+        <h1 class="display-5 fw-bold mb-3">
+            Register Your Shelter
+        </h1>
+
+        <p class="lead mb-0">
+            Help rescued animals find their forever homes.
+        </p>
+
+    </div>
+
+</section>
+
+
+<div class="container shelter-registration-container py-5">
+
+    <!-- Registration Process -->
+
+    <div class="row g-3 mb-5">
+
+        <div class="col-md-4">
+
+            <div class="registration-step">
+
+                <span class="registration-step-number">1</span>
+
+                <h5>Submit Application</h5>
+
+                <p>Provide your organization details.</p>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="registration-step">
+
+                <span class="registration-step-number">2</span>
+
+                <h5>Get Verified</h5>
+
+                <p>Wait for administrator approval.</p>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="registration-step">
+
+                <span class="registration-step-number">3</span>
+
+                <h5>Start Listing Pets</h5>
+
+                <p>Connect animals with loving adopters.</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Registration Form -->
+
+    <form method="POST"
+          enctype="multipart/form-data"
+          id="shelter-registration-form"
+          novalidate>
+
+        {% csrf_token %}
+
+        {% if account_form.errors or profile_form.errors %}
+
+            <div class="alert alert-danger" role="alert">
+
+                <strong>Registration Unsuccessful!</strong>
+                <p class="mb-0">
+                    Please correct the highlighted errors before submitting your application.
+                </p>
+            </div>
+
+        {% endif %}
+
+        {% for error in account_form.non_field_errors %}
+
+            <div class="alert alert-danger">
+                {{ error }}
+            </div>
+
+        {% endfor %}
+
+        {% for error in profile_form.non_field_errors %}
+
+            <div class="alert alert-danger">
+                {{ error }}
+            </div>
+
+        {% endfor %}
+
+
+        <!-- Section 1: Account Information -->
+
+        <div class="card shelter-form-card mb-4">
+
+            <div class="card-header">
+
+                <h4>1. Account Information</h4>
+
+                <p>Create your shelter login credentials.</p>
+
+            </div>
+
+            <div class="card-body">
+
+                <div class="row">
+
+                    {% for field in account_form %}
+
+                        <div class="col-md-6">
+
+                            {% include 'pets/form_field.html' with field=field %}
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Section 2: Organization Information -->
+
+        <div class="card shelter-form-card mb-4">
+
+            <div class="card-header">
+
+                <h4>2. Organization Information</h4>
+
+                <p>Tell us about your animal welfare organization.</p>
+
+            </div>
+
+            <div class="card-body">
+
+                <div class="row">
+
+                    <div class="col-md-6">
+
+                        {% include 'pets/form_field.html' with field=profile_form.shelter_name %}
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        {% include 'pets/form_field.html' with field=profile_form.registration_number %}
+
+                    </div>
+
+                </div>
+
+                {% include 'pets/form_field.html' with field=profile_form.description %}
+
+            </div>
+
+        </div>
+
+
+        <!-- Section 3: Contact Information -->
+
+        <div class="card shelter-form-card mb-4">
+
+            <div class="card-header">
+
+                <h4>3. Contact Information</h4>
+
+                <p>Provide your organization's contact details.</p>
+
+            </div>
+
+            <div class="card-body">
+
+                <div class="row">
+
+                    <div class="col-md-6">
+
+                        {% include 'pets/form_field.html' with field=profile_form.email %}
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        {% include 'pets/form_field.html' with field=profile_form.phone %}
+
+                    </div>
+
+                </div>
+
+                {% include 'pets/form_field.html' with field=profile_form.website %}
+
+            </div>
+
+        </div>
+
+
+        <!-- Section 4: Location Information -->
+
+        <div class="card shelter-form-card mb-4">
+
+            <div class="card-header">
+
+                <h4>4. Location Information</h4>
+
+                <p>Where is your shelter located?</p>
+
+            </div>
+
+            <div class="card-body">
+
+                {% include 'pets/form_field.html' with field=profile_form.address %}
+
+                <div class="row">
+
+                    <div class="col-md-4">
+
+                        {% include 'pets/form_field.html' with field=profile_form.city %}
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        {% include 'pets/form_field.html' with field=profile_form.state %}
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        {% include 'pets/form_field.html' with field=profile_form.postal_code %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Section 5: Shelter Branding -->
+
+        <div class="card shelter-form-card mb-4">
+
+            <div class="card-header">
+
+                <h4>5. Shelter Branding</h4>
+
+                <p>Upload your organization's logo (optional).</p>
+
+            </div>
+
+            <div class="card-body">
+
+                <div class="shelter-logo-upload">
+
+                    <div id="logo-placeholder">
+
+                        <h5>Upload Shelter Logo</h5>
+
+                        <p class="text-muted">
+                            JPG, PNG or WEBP
+                        </p>
+
+                    </div>
+
+                    <img id="logo-preview"
+                         class="shelter-logo-preview"
+                         alt="Selected shelter logo preview"
+                         hidden>
+
+                    {% include 'pets/form_field.html' with field=profile_form.logo %}
+
+                    <p id="logo-error"
+                       class="text-danger small"
+                       role="alert"
+                       hidden>
+                    </p>
+
+                    <button type="button"
+                            id="remove-logo"
+                            class="btn btn-outline-danger btn-sm"
+                            hidden>
+
+                        Remove Image
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Verification Notice -->
+
+        <div class="alert alert-info mb-4">
+
+            <h5 class="fw-bold">
+                Verification Process
+            </h5>
+
+            <p class="mb-0">
+
+                Your shelter application will be reviewed by an
+                administrator. You will only be able to publish
+                pet listings after your application has been
+                approved.
+
+            </p>
+
+        </div>
+
+
+        <!-- Submit Buttons -->
+
+        <div class="d-grid gap-3">
+
+            <button type="submit"
+                    class="btn btn-success btn-lg">
+
+                Submit Shelter Application
+
+            </button>
+
+            <a href="{% url 'pet_list' %}"
+               class="btn btn-outline-secondary">
+
+                Cancel
+
+            </a>
+
+        </div>
+
+        <p class="text-center text-muted mt-4">
+
+            Already have an account?
+
+            <a href="{% url 'login' %}"
+               class="text-success fw-semibold">
+
+                Log in
+
+            </a>
+
+        </p>
+
+    </form>
+
+</div>
+
+<script src="{% static 'js/shelter_register.js' %}" defer></script>
+
+{% endblock %}

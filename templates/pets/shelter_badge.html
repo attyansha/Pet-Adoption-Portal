@@ -1,0 +1,78 @@
+
+<div class="pet-shelter-info">
+
+    <div class="pet-shelter-label">
+        Listed by
+    </div>
+
+    {% if shelter.is_verified_shelter %}
+
+        <a href="{% url 'public_shelter_profile' shelter.shelter_profile.id %}"
+           class="pet-shelter-link">
+
+            {{ shelter.shelter_profile.shelter_name }}
+
+        </a>
+
+        <div class="pet-verification-badge verified">
+
+            <span aria-hidden="true">&#10003;</span>
+            Verified Shelter
+
+        </div>
+
+    {% elif shelter.is_superuser %}
+
+        <div class="pet-shelter-name">
+            Administrator
+        </div>
+
+        <div class="pet-verification-badge administrator">
+
+            Portal Administrator
+
+        </div>
+
+    {% elif shelter.shelter_profile %}
+
+        <div class="pet-shelter-name">
+
+            {{ shelter.shelter_profile.shelter_name }}
+
+        </div>
+
+        {% if shelter.shelter_profile.verification_status == 'pending' %}
+
+            <div class="pet-verification-badge pending">
+
+                Verification Pending
+
+            </div>
+
+        {% else %}
+
+            <div class="pet-verification-badge unverified">
+
+                Unverified Shelter
+
+            </div>
+
+        {% endif %}
+
+    {% else %}
+
+        <div class="pet-shelter-name">
+
+            {{ shelter.username }}
+
+        </div>
+
+        <div class="pet-verification-badge unverified">
+
+            Unverified Listing Provider
+
+        </div>
+
+    {% endif %}
+
+</div>
